@@ -4,6 +4,16 @@
 * Daily progress
 
 ** 2026-12-06
+*** 固定稳定版与选择性吸收上游更新的隔离升级流程  :idea:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-b68ef15b-4688-59af-a813-027da1574a75-1
+:ID: rl-turn-b68ef15b-4688-59af-a813-027da1574a75-1
+:SOURCE: ChatGPT / chatgpt-upstream-maintenance-20261206-001
+:END:
+  Assistant 提议：保留原作者固定 Commit 与原始 Git Bundle；将本地适配、科研数据、补丁与上游源码分离。作者更新后，先在独立审查区获取新增 Commit，用 Git Diff 检查 Recorder、MLIR LSP、Tree-sitter 等组件变化，并评估 DeepSeek Backend、DSH Skill、Bootstrap 的兼容性；在独立升级分支和临时 HOME、临时 Notebook 环境运行回归测试，通过后再合并至 main。若上游已修复同类问题，应验证后移除不再必要的本地补丁；不能直接覆盖正式科研知识库或自动升级所有依赖；引入源码还需核对授权条件并保留来源声明。
+
+: 采用固定稳定版本与选择性上游更新相结合的策略。
+
 *** Recorder 补丁通过 9 项回归并恢复两个历史任务  :result:
 :PROPERTIES:
 :CUSTOM_ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-5
@@ -198,6 +208,7 @@ Branched from [[id:e89b494c-71b5-5558-99e2-487434f84fb8][original entry]]. 该�
 :PROPERTIES:
 :ID: 5536bf60-378a-59a7-b492-c3d5d0e0be55
 :END:
+- [2026-12-06 Sun] 该主题补充 Recorder 上游源码的选择性更新流程：固定 Commit 与 Git Bundle、独立审查区、Git Diff 组件检查、独立升级分支与临时环境回归，以及授权和来源声明要求。 [[id:rl-turn-b68ef15b-4688-59af-a813-027da1574a75-1][evidence]]
 - [2026-12-06 Sun] 该主题新增 Recorder 上游源码归档与本地补丁维护方式：bundle 不可变，补丁附 README，升级先比对上游再 rebase 并回归。 [[id:rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-4][evidence]]
 - [2026-12-06 Sun] 固定版本 dotfiles 源码快照和 Git Bundle 已归档至个人 Monorepo，并已通过源码完整性及 Bundle 校验。 [[id:rl-turn-110b391f-0908-58e6-9b57-9cd956ec06e1-1][evidence]]
 - [2026-12-06 Sun] 采用 daemon-research-workspace 单仓库统一管理第三方源码归档、个人开发环境、科研知识库、Research Recorder 与 AI Agent 配置；通过源码快照和 Git Bundle 固定版本，继承原有科研笔记仓库保留历史 Commit，并用符号链接兼容 Recorder 原始路径，后续实现一键环境恢复。 [[id:rl-turn-02d725a3-83b6-5d07-b918-54e374d880aa-1][evidence]]
