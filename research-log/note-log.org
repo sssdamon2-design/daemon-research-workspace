@@ -4,6 +4,56 @@
 * Daily progress
 
 ** 2026-12-06
+*** Recorder 补丁通过 9 项回归并恢复两个历史任务  :result:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-5
+:ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-5
+:SOURCE: DeepSeek Harness / session-c4221fef-1ab1-435d-ac65-e14a0d333623:m00262
+:END:
+  9 项 unittest 在原始快照上得到 1 failure 加 1 error，补丁后 9 项全过；历史任务 110b391f 与 14a18853 用 venv 解释器跳过 plan 恢复，done 均变为 true，Notebook 分别增加 40 行和 19 行，产生 bd78418 与 a6bc1ff 两个只含 note-log.org 的自动提交。
+
+: 9 项 unittest 在原始快照上得到 1 failure 加 1 error，补丁后 9 项全过；两个历史任务 110b391f 与 14a18853 用 venv 解释器跳过 plan 恢复，done 均变为 true，Notebook 分别增加 40 行和 19 行，产生 bd78418 与 a6bc1ff 两个只含 note-log.org 的自动提交。
+
+*** Recorder 上游源码固定为不可变证据，本地修改以补丁和 README 维护  :decision:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-4
+:ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-4
+:SOURCE: DeepSeek Harness / session-c4221fef-1ab1-435d-ac65-e14a0d333623:m00262
+:END:
+  作者源码以 git bundle 和源码快照固定版本，bundle 视为不可变证据；本地修改整理成 patches/org-research-log 下的 git diff 补丁加 README，写明触发条件、根因、测试和升级步骤。升级时先对比上游：若上游已修则丢弃补丁，否则 rebase 两处 hunk 后重跑回归。
+
+: 作者源码以 git bundle 和源码快照固定版本，bundle 视为不可变证据；本地修改整理成 patches/org-research-log 下的 git diff 补丁加 README，写明触发条件、根因、测试和升级步骤。升级时先对比上游，如果上游已修就丢弃补丁，否则 rebase 两处 hunk 后重跑回归。
+
+*** Recorder records 持久化使失败任务跳过 plan 零成本恢复  :result:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-3
+:ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-3
+:SOURCE: DeepSeek Harness / session-c4221fef-1ab1-435d-ac65-e14a0d333623:m00262
+:END:
+  plan 完成后抽取结果写入 job 的 records 数组；worker 发现 records 已存在就跳过 plan，直接 save 和 checkpoint。失败任务可用已保存 records 恢复，不消耗 DeepSeek token，也无需重新推理。
+
+: plan 完成后抽取结果写进 job 的 records 数组；worker 发现 records 已存在就跳过 plan，直接 save 和 checkpoint。因此失败任务可以用已保存的 records 零成本恢复，不消耗 DeepSeek token，也不需要重新推理。
+
+*** Org Notebook save() 原子写入保证保存失败时原文件逐字节不变  :result:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-2
+:ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-2
+:SOURCE: DeepSeek Harness / session-c4221fef-1ab1-435d-ac65-e14a0d333623:m00262
+:END:
+  save() 先在同目录写临时文件，再 os.replace 覆盖，并在目录 inode 上 flock。异常发生在 replace 之前时原 inode 未被触碰，因此保存失败时原 Notebook 逐字节不变；这也是可用临时副本做破坏性测试的原因。
+
+: save() 先在同目录写临时文件再 os.replace 覆盖，并在目录 inode 上 flock。异常发生在 replace 之前时，原 inode 完全没被触碰，所以保存失败时原 Notebook 逐字节不变，这也是可以放心用临时副本做破坏性测试的原因。
+
+*** Recorder 分支父条目校验改用 :ID: 不变量  :correction:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-1
+:ID: rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-1
+:SOURCE: DeepSeek Harness / session-c4221fef-1ab1-435d-ac65-e14a0d333623:m00262
+:END:
+  Org 每日证据同时带 :CUSTOM_ID: rl-<key> 和 :ID: rl-<key>，但 topic_drawer 创建的 Idea Book 主题只有 :ID: uuid5；父条目校验只查 :CUSTOM_ID:，导致 from 指向主题时抛 ValueError: a branch needs a distinct, existing parent entry。修复为按 :ID: 判存在；migrate 保证所有锚点都有 :ID:，:CUSTOM_ID: 仅为历史格式。教训：存在性校验应依据不变量，而不是某一种历史写法。
+
+: 修复是把判据换成 :ID:，因为 migrate 保证所有锚点都有 :ID:，而 :CUSTOM_ID: 只是历史格式。教训：存在性校验要依据不变量，不要依据某一种历史写法。
+
 *** MLIR LSP 语义查询与诊断通过独立 HOME 恢复测试，Tree-sitter 解析 square.mlir  :result:
 :PROPERTIES:
 :CUSTOM_ID: rl-turn-14a18853-d840-50ba-b7c7-1f826cdd4723-1
@@ -122,6 +172,22 @@
 
 Branched from [[id:07f75984-4e1d-5275-befa-8d897c42840c][original entry]]. Triton Dialect 完整语义支持尚未验证，是独立于通用 MLIR 工具链验证的后续分支。
 
+** Org Notebook 写入与校验不变量
+:PROPERTIES:
+:ID: e706e35e-4f9a-56e5-b9fe-69ad765b8c82
+:END:
+- [2026-12-06 Sun] 记录 Org 笔记写入路径的原子性、存在性校验与失败语义；原子写入机制属于该主题。 [[id:rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-2][evidence]]
+- [2026-12-06 Sun] 记录 Org 笔记写入路径的原子性、存在性校验与失败语义；CUSTOM_ID/ID 校验缺陷属于该主题。 [[id:rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-1][evidence]]
+
+** Recorder 断点恢复与 records 持久化
+:PROPERTIES:
+:ID: 165d9825-6dda-53c8-92aa-8a51de0d60e4
+:END:
+- [2026-12-06 Sun] 两个历史任务通过 records 跳过 plan 恢复，done 变 true，Notebook 增加 40/19 行，验证断点恢复路径。 [[id:rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-5][evidence]]
+- [2026-12-06 Sun] 记录 plan 结果写入 records、worker 跳过 plan 直接 save/checkpoint 的恢复机制，以及失败任务零 token 恢复的条件。 [[id:rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-3][evidence]]
+
+Branched from [[id:e89b494c-71b5-5558-99e2-487434f84fb8][original entry]]. 该机制直接支撑归档 Recorder 源码独立完成知识提取：失败任务无需重新推理即可恢复写入。
+
 ** Triton与Enzyme-JAX自动微分复现
 :PROPERTIES:
 :ID: f6d60539-9f0e-5f6e-9cf4-5c9645b25350
@@ -132,6 +198,7 @@ Branched from [[id:07f75984-4e1d-5275-befa-8d897c42840c][original entry]]. Trito
 :PROPERTIES:
 :ID: 5536bf60-378a-59a7-b492-c3d5d0e0be55
 :END:
+- [2026-12-06 Sun] 该主题新增 Recorder 上游源码归档与本地补丁维护方式：bundle 不可变，补丁附 README，升级先比对上游再 rebase 并回归。 [[id:rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-4][evidence]]
 - [2026-12-06 Sun] 固定版本 dotfiles 源码快照和 Git Bundle 已归档至个人 Monorepo，并已通过源码完整性及 Bundle 校验。 [[id:rl-turn-110b391f-0908-58e6-9b57-9cd956ec06e1-1][evidence]]
 - [2026-12-06 Sun] 采用 daemon-research-workspace 单仓库统一管理第三方源码归档、个人开发环境、科研知识库、Research Recorder 与 AI Agent 配置；通过源码快照和 Git Bundle 固定版本，继承原有科研笔记仓库保留历史 Commit，并用符号链接兼容 Recorder 原始路径，后续实现一键环境恢复。 [[id:rl-turn-02d725a3-83b6-5d07-b918-54e374d880aa-1][evidence]]
 
@@ -139,6 +206,7 @@ Branched from [[id:07f75984-4e1d-5275-befa-8d897c42840c][original entry]]. Trito
 :PROPERTIES:
 :ID: e89b494c-71b5-5558-99e2-487434f84fb8
 :END:
+- [2026-12-06 Sun] 补丁后的归档 Recorder 源码已通过 9 项回归并恢复两个历史任务，支持其独立知识提取与写入。 [[id:rl-turn-30d5f6af-25dd-555c-b661-796794f94a1d-5][evidence]]
 - [2026-12-06 Sun] 验证归档 Recorder 源码能否独立完成知识提取和笔记写入，以确认其不依赖原作者仓库持续公开。 [[id:rl-turn-110b391f-0908-58e6-9b57-9cd956ec06e1-3][evidence]]
 
 Branched from [[id:5536bf60-378a-59a7-b492-c3d5d0e0be55][original entry]]. 该验证是个人科研工作空间单仓库架构中归档 Recorder 源码可独立运行的具体分支。
