@@ -14,3 +14,32 @@ __pycache__/
 # Credentials
 .env
 *.key
+
+# Authentication and secrets
+.env.*
+!.env.example
+*.pem
+*.token
+credentials.json
+auth.json
+id_rsa
+id_ed25519
+secrets/
+
+# Python environments and caches
+.venv/
+venv/
+.pytest_cache/
+.cache/
+
+# Build outputs
+build/
+dist/
+*.o
+*.so
+*.whl
+
+# Runtime files
+*.log
+runtime/
+queue/

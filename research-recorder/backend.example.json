@@ -1,0 +1,6 @@
+{
+  "backend": "endpoint",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "bearer_env": "DEEPSEEK_API_KEY"
+}
