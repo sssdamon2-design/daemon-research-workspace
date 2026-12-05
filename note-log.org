@@ -1,0 +1,61 @@
+#+title: AI Compiler Research Notebook of daemon
+#+startup: overview
+
+* Daily progress
+
+** 2026-12-06
+*** Triton 与 Enzyme-JAX 自动微分复现尚未完成  :progress:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-4
+:ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-4
+:SOURCE: chatgpt/triton-study / deepseek-v41-flash-test-001
+:END:
+  后续计划复现 Triton 和 Enzyme-JAX 自动微分项目；目前尚未完成源码构建及 GPU 性能实验。
+
+: 后续计划复现Triton和Enzyme-JAX自动微分项目，目前尚未完成源码构建及GPU性能实验。
+
+*** 采用 DeepSeek V4.1 Flash 作为独立科研记录模型  :decision:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-3
+:ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-3
+:SOURCE: chatgpt/triton-study / deepseek-v41-flash-test-001
+:END:
+  由于 Codex 设备认证返回 403，决定采用 DeepSeek V4.1 Flash 作为独立科研记录模型。
+
+: 由于Codex设备认证返回403，决定采用DeepSeek V4.1 Flash作为独立科研记录模型。
+
+*** Research Recorder 安装 DSPy 3.5.0 并通过 Org 写入测试  :result:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-2
+:ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-2
+:SOURCE: chatgpt/triton-study / deepseek-v41-flash-test-001
+:END:
+  Research Recorder 已安装 DSPy 3.5.0，并通过本地 Org 笔记写入测试。
+
+: Research Recorder已安装DSPy 3.5.0，并通过本地Org笔记写入测试。
+
+*** AI编译器开发环境基础组件安装完成  :result:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-1
+:ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-1
+:SOURCE: chatgpt/triton-study / deepseek-v41-flash-test-001
+:END:
+  已完成 Ubuntu 24.04、CUDA 12.8、Python 3.11、Zsh、Neovim、Tree-sitter 及 MLIR LSP 二进制程序的安装；MLIR 语法树解析已通过实际测试。
+
+: 已经完成Ubuntu 24.04、CUDA 12.8、Python 3.11、Zsh、Neovim、Tree-sitter及MLIR LSP二进制程序的安装。MLIR语法树解析已通过实际测试。
+
+* Paper notes
+
+* Idea Book of Vimarsh Sathia
+** AI编译器开发环境复现
+:PROPERTIES:
+:ID: 07f75984-4e1d-5275-befa-8d897c42840c
+:END:
+- [2026-12-06 Sun] 记录 AI 编译器开发环境的基础组件安装、工具链验证及后续 Triton/Enzyme-JAX 复现状态。 [[id:rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-1][evidence]]
+
+** Triton与Enzyme-JAX自动微分复现
+:PROPERTIES:
+:ID: f6d60539-9f0e-5f6e-9cf4-5c9645b25350
+:END:
+- [2026-12-06 Sun] 计划复现 Triton 和 Enzyme-JAX 自动微分项目，待完成源码构建及 GPU 性能实验。 [[id:rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-4][evidence]]
+

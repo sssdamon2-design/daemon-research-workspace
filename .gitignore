@@ -1,0 +1,16 @@
+# Emacs temporary files
+*~
+\#*\#
+.\#*
+
+# Org-roam database
+org-roam.db
+org-roam.db-*
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Credentials
+.env
+*.key
