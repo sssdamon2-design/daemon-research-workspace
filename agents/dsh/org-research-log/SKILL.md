@@ -103,6 +103,58 @@ measurements, source references or conversation history.
   `turn_id`: the recorder keys jobs by `uuid5(source, turn_id)`, so
   the same pair reuses the same job file instead of duplicating.
 
+## External Conversation Import
+
+Use this only when the user supplies, or explicitly points to, an
+external conversation JSON and asks to import it. Never import a
+conversation on your own initiative.
+
+Accepted payload — one JSON object with exactly these four keys:
+
+    {"source": "<origin>", "turn_id": "<turn id>",
+     "user": "<question>", "assistant": "<answer>"}
+
+Rules:
+
+1. Every value must be a non-empty string. If a field is missing,
+   empty, not a string, or the payload is not a JSON object, stop and
+   report exactly which field failed. Never fill a blank field with
+   invented text.
+2. Preserve `source` and `turn_id` byte-for-byte. If `source` is
+   `ChatGPT` (or any other non-DSH origin), keep it exactly that —
+   never relabel it as `DeepSeek Harness` or anything else.
+3. Do not rewrite, shorten or "clean up" `user`/`assistant`. A
+   summary is allowed only when the user asks for one, and it must be
+   marked as a summary. Never fabricate content the JSON lacks.
+4. Transmit the payload unchanged through a quoted heredoc executed
+   on `hb01`:
+
+       cat <<'JSON_IMPORT' | /root/.local/bin/org-research-log submit
+       <payload, one JSON line with \n-escaped newlines>
+       JSON_IMPORT
+
+   The payload must already be valid JSON: embedded newlines as `\n`,
+   embedded double quotes as `\"`. Choose a heredoc delimiter that
+   does not appear alone on any payload line; never interpolate the
+   payload through shell expansion.
+5. Deduplication: the recorder keys jobs by
+   `uuid5(source, turn_id)`. Resubmitting the same JSON keeps the same
+   `source`/`turn_id` and therefore reuses the same job; never edit
+   either field to force a new record.
+6. Once submit prints `Queued turn <uuid>`, reuse the normal status
+   workflow: poll only that job file every 2 s (max 120 s), report
+   `done == true` only from the file, then verify the `note-log.org`
+   checksum and the new Git commit. `Queued` is not success.
+7. Optional pre-flight without creating a job and without calling the
+   model (read-only validation of parsing and transport):
+
+       cat <<'JSON_IMPORT' | python3 -c 'import json,sys; d=json.load(sys.stdin); assert isinstance(d,dict) and set(d)=={"source","turn_id","user","assistant"} and all(isinstance(v,str) and v.strip() for v in d.values()), "invalid payload"; print("payload ok", d["source"], d["turn_id"])'
+       <payload>
+       JSON_IMPORT
+
+   This only proves the JSON parses and the fields are valid; it does
+   not submit anything.
+
 ## Workflow
 
 1. Identify the completed research exchange the user asked to record.
