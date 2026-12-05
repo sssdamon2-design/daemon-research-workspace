@@ -1,0 +1,205 @@
+{
+  "LuaSnip": {
+    "commit": "642b0c595e11608b4c18219e93b88d7637af27bc",
+    "branch": "master",
+    "archive": "LuaSnip.tar.gz",
+    "sha256": "d1b54a20241274ebe05dac13c562e204ee61da63f29829d7002ca769fb0ab76d",
+    "size_bytes": 419623
+  },
+  "auto-session": {
+    "commit": "02a5588f677970a9bc784115c62bef9e5855499b",
+    "branch": "main",
+    "archive": "auto-session.tar.gz",
+    "sha256": "0d76544be831953ab6e37abc6f130526f51d4b137fcfecaf432ba3803ea6c94f",
+    "size_bytes": 83018
+  },
+  "blink.cmp": {
+    "commit": "78336bc89ee5365633bcf754d93df01678b5c08f",
+    "branch": "main",
+    "archive": "blink.cmp.tar.gz",
+    "sha256": "c211f15140ea4240e0d9afd2a2d286e71bba2766f2050342a15d7f1e662b5f37",
+    "size_bytes": 413701
+  },
+  "conform.nvim": {
+    "commit": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+    "branch": "master",
+    "archive": "conform.nvim.tar.gz",
+    "sha256": "460e9b47002f87349f3e9cab5b59bafddbd21585a46570697a89620255f01c5e",
+    "size_bytes": 126133
+  },
+  "fidget.nvim": {
+    "commit": "9e0201673e08e997e7cf52afca5565c70bd117f3",
+    "branch": "main",
+    "archive": "fidget.nvim.tar.gz",
+    "sha256": "0bebe5dae245698e7fbf4eb5f3eec05ffabc4241f96b7894e2b032bb81630155",
+    "size_bytes": 73360
+  },
+  "gitsigns.nvim": {
+    "commit": "3a807e2df9b8cf65997d49d41842d6229b484eed",
+    "branch": "main",
+    "archive": "gitsigns.nvim.tar.gz",
+    "sha256": "8d21e02134989d78bff137ef12e00af79e43877533a2be561e12f09708fe648a",
+    "size_bytes": 270058
+  },
+  "guess-indent.nvim": {
+    "commit": "84a4987ff36798c2fc1169cbaff67960aed9776f",
+    "branch": "main",
+    "archive": "guess-indent.nvim.tar.gz",
+    "sha256": "0987b713e44f56068ed70d4480f980f49c834265b13a7414a70d85649b1a72d9",
+    "size_bytes": 46128
+  },
+  "lazy.nvim": {
+    "commit": "85c7ff3711b730b4030d03144f6db6375044ae82",
+    "branch": "main",
+    "archive": "lazy.nvim.tar.gz",
+    "sha256": "387f0b593fa721735f2ac0462be89439bfcaef468bdbad6ce2e506c1c5f11cce",
+    "size_bytes": 246508
+  },
+  "lazydev.nvim": {
+    "commit": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
+    "branch": "main",
+    "archive": "lazydev.nvim.tar.gz",
+    "sha256": "9adc67ffdbf3af844a293b0630d9fa06af22b915a94898d6c59f25f52c515739",
+    "size_bytes": 23367
+  },
+  "mason-lspconfig.nvim": {
+    "commit": "761d376b5fbe6b21f659432ffadc1205c660176c",
+    "branch": "main",
+    "archive": "mason-lspconfig.nvim.tar.gz",
+    "sha256": "a1d075ecb2628ef673adff90a77fba63cc43da6485f9de3e87e0ad5cdca02299",
+    "size_bytes": 33972
+  },
+  "mason-tool-installer.nvim": {
+    "commit": "443f1ef8b5e6bf47045cb2217b6f748a223cf7dc",
+    "branch": "main",
+    "archive": "mason-tool-installer.nvim.tar.gz",
+    "sha256": "83a045163f59dd6694659c86f984fe1929856370e2f865498a630e6b7ee01b0e",
+    "size_bytes": 6934
+  },
+  "mason.nvim": {
+    "commit": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
+    "branch": "main",
+    "archive": "mason.nvim.tar.gz",
+    "sha256": "8797ebf722cb7ec10198a1726814a06428c9796b28b940df6678a01c4e369538",
+    "size_bytes": 176589
+  },
+  "mini.nvim": {
+    "commit": "0c217d265e70fa769ddd4f86d2d147134ed315a4",
+    "branch": "main",
+    "archive": "mini.nvim.tar.gz",
+    "sha256": "3be6e5b3f44b7af0e516d80c682e1036375064f0650eeb521d8efb3bce477993",
+    "size_bytes": 2043632
+  },
+  "mlir-lsp": {
+    "commit": "3869ee785ac2cc5be03c023254672920a8375216",
+    "branch": "main",
+    "archive": "mlir-lsp.tar.gz",
+    "sha256": "f1901b2764b2e4089c23ccff6ab46353a82db8e6d8ddab333680b90f5c3c740b",
+    "size_bytes": 14615
+  },
+  "neogen": {
+    "commit": "23e7e9f883d01289ebd90e98025acc860ea26366",
+    "branch": "main",
+    "archive": "neogen.tar.gz",
+    "sha256": "390fd032b62f88fa902b2248dea7bac9356fd7fa04f800704653bc30c8e32fa2",
+    "size_bytes": 1640648
+  },
+  "nfnl": {
+    "commit": "7a4ba217167fee57e9bf175405636ced49aa9f83",
+    "branch": "main",
+    "archive": "nfnl.tar.gz",
+    "sha256": "278c86506a7d39d08d2b77469db8ba3e59f2cd45b59dce44dc6954a3f6e0db85",
+    "size_bytes": 303316
+  },
+  "nvim-lspconfig": {
+    "commit": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
+    "branch": "master",
+    "archive": "nvim-lspconfig.tar.gz",
+    "sha256": "73e05af702976e199045777690ba6e9dbbcb18a9b223ced882776ffba5b7e685",
+    "size_bytes": 677624
+  },
+  "nvim-treesitter": {
+    "commit": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+    "branch": "main",
+    "archive": "nvim-treesitter.tar.gz",
+    "sha256": "00963d1ee98bfc6f8faccacf190db8584ddd9def6a416a231830203817cbbb52",
+    "size_bytes": 473468
+  },
+  "onedark.nvim": {
+    "commit": "bc9c9bdc12702dc85e12b8d1475d0099488ef470",
+    "branch": "master",
+    "archive": "onedark.nvim.tar.gz",
+    "sha256": "2cb4f731725fe6226af3b8c36276b4a5f73a3a598351b9753b9220e4635f5813",
+    "size_bytes": 3531676
+  },
+  "plenary.nvim": {
+    "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+    "branch": "master",
+    "archive": "plenary.nvim.tar.gz",
+    "sha256": "bcbb8010a1b8b6237c2fef1c294cd426ddd92069b05d05e1f687f3839e79615d",
+    "size_bytes": 133677
+  },
+  "render-markdown.nvim": {
+    "commit": "d0eec75532054052517b493f70d9e804fb40a35c",
+    "branch": "main",
+    "archive": "render-markdown.nvim.tar.gz",
+    "sha256": "221eeb986be54607ede7ac1fa52ec1122508e3a7f7102e52cfc7c69cef621692",
+    "size_bytes": 173865
+  },
+  "teamtype-nvim": {
+    "commit": "711eade8cd5d7d3efa9ec25ea0a390a954030222",
+    "branch": "main",
+    "archive": "teamtype-nvim.tar.gz",
+    "sha256": "02038e11591784c529d13c3471fd4ad272cae337173e50d541587db9393a8f5b",
+    "size_bytes": 17265
+  },
+  "telescope-fzf-native.nvim": {
+    "commit": "b25b749b9db64d375d782094e2b9dce53ad53a40",
+    "branch": "main",
+    "archive": "telescope-fzf-native.nvim.tar.gz",
+    "sha256": "41203caa7ebfce5955cc5b806c5115b247bf7d734dc85ae08987235500193fb5",
+    "size_bytes": 19458
+  },
+  "telescope-ui-select.nvim": {
+    "commit": "6e51d7da30bd139a6950adf2a47fda6df9fa06d2",
+    "branch": "master",
+    "archive": "telescope-ui-select.nvim.tar.gz",
+    "sha256": "2a98447e8f4eb1c9f3c33f4353ee6f143755d0b71a2c5857b002824c3c4ac333",
+    "size_bytes": 3945
+  },
+  "telescope.nvim": {
+    "commit": "1e1bab730218eaf97fce743be3f56e51075928ac",
+    "branch": "master",
+    "archive": "telescope.nvim.tar.gz",
+    "sha256": "eea07797b636d7fbdfdd09e2e787b6acd00eaf1fc6bf84eb81701054c83445b2",
+    "size_bytes": 245177
+  },
+  "todo-comments.nvim": {
+    "commit": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
+    "branch": "main",
+    "archive": "todo-comments.nvim.tar.gz",
+    "sha256": "09413bf8c28479758205299cc87a70f0a6b8a9cd73b2dd5b9c62b7db74680cbf",
+    "size_bytes": 25536
+  },
+  "vim-fugitive": {
+    "commit": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
+    "branch": "master",
+    "archive": "vim-fugitive.tar.gz",
+    "sha256": "050b3266452d0adb4225548578874ab829d794ce03e3b05da834a42d188e8b82",
+    "size_bytes": 87948
+  },
+  "vimtex": {
+    "commit": "42873e106035627818982e739faf124a660d84d8",
+    "branch": "master",
+    "archive": "vimtex.tar.gz",
+    "sha256": "bdf89cd6eb8a955736b034c4417c246dd8ccffbb5a475478bf045ec3909bd987",
+    "size_bytes": 1176372
+  },
+  "which-key.nvim": {
+    "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a",
+    "branch": "main",
+    "archive": "which-key.nvim.tar.gz",
+    "sha256": "d080a6cae1b72a953dfe47a1e62e6c3664b25c5d765a3fa579ac06835c2bb8ff",
+    "size_bytes": 73921
+  }
+}
