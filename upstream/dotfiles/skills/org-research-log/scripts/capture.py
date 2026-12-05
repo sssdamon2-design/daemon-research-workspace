@@ -145,10 +145,15 @@ def capture(lines, item):
                     raise ValueError("a branch needs summary, from, and reason")
                 parent = string(takeaway["from"], "parent entry ID")
                 reason = string(takeaway["reason"], "reason for branching")
-                if parent == anchor or f":CUSTOM_ID: {parent}" not in lines:
+                if parent == anchor or f":ID: {parent}" not in lines:
                     raise ValueError("a branch needs a distinct, existing parent entry")
                 origin = f"Branched from [[id:{parent}][original entry]]. {reason}"
                 first, last = group_bounds(lines, IDEAS, title)
+                for i in range(first - 1, 0, -1):
+                    if lines[i].startswith("** "):
+                        break
+                    if lines[i] == f":ID: {parent}":
+                        raise ValueError("an idea cannot branch from itself")
                 prior = [line for line in lines[first:last] if line.startswith("Branched from ")]
                 if prior and prior != [origin]:
                     raise ValueError("this idea already has a different origin")
