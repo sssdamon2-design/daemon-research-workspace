@@ -4,6 +4,16 @@
 * Daily progress
 
 ** 2026-12-06
+*** 个人科研工作空间采用 daemon-research-workspace 单仓库架构  :decision:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-02d725a3-83b6-5d07-b918-54e374d880aa-1
+:ID: rl-turn-02d725a3-83b6-5d07-b918-54e374d880aa-1
+:SOURCE: chatgpt/workspace-development / monorepo-migration-001
+:END:
+  决定采用 daemon-research-workspace 单仓库架构，统一管理第三方源码归档、个人开发环境、科研知识库、Research Recorder 及 AI Agent 配置。通过源码快照和 Git Bundle 保存固定版本，并继承原有科研笔记仓库以保留历史 Commit。科研知识库使用符号链接兼容 Recorder 原始路径；后续计划实现一键环境恢复。
+
+: 决定采用daemon-research-workspace单仓库架构，统一管理第三方源码归档、个人开发环境、科研知识库、Research Recorder及AI Agent配置。通过源码快照和Git Bundle保存固定版本，通过继承原有科研笔记仓库保留历史Commit。科研知识库使用符号链接兼容Recorder原始路径，后续计划实现一键环境恢复。
+
 *** 科研知识库迁移至独立数据盘并用本地 Git 管理  :decision:
 :PROPERTIES:
 :CUSTOM_ID: rl-turn-30fa7f8b-aaaa-59ab-8caf-7d28721161f0-1
@@ -69,9 +79,16 @@
 :END:
 - [2026-12-06 Sun] 计划复现 Triton 和 Enzyme-JAX 自动微分项目，待完成源码构建及 GPU 性能实验。 [[id:rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-4][evidence]]
 
+** 个人科研工作空间单仓库架构
+:PROPERTIES:
+:ID: 5536bf60-378a-59a7-b492-c3d5d0e0be55
+:END:
+- [2026-12-06 Sun] 采用 daemon-research-workspace 单仓库统一管理第三方源码归档、个人开发环境、科研知识库、Research Recorder 与 AI Agent 配置；通过源码快照和 Git Bundle 固定版本，继承原有科研笔记仓库保留历史 Commit，并用符号链接兼容 Recorder 原始路径，后续实现一键环境恢复。 [[id:rl-turn-02d725a3-83b6-5d07-b918-54e374d880aa-1][evidence]]
+
 ** 科研知识库持久化与备份
 :PROPERTIES:
 :ID: 3c154bc7-b8ef-5ef4-93f4-2fe37600d8f2
 :END:
+- [2026-12-06 Sun] 科研知识库使用符号链接兼容 Recorder 原始路径；该架构继承原有科研笔记仓库以保留历史 Commit，并规划一键环境恢复。 [[id:rl-turn-02d725a3-83b6-5d07-b918-54e374d880aa-1][evidence]]
 - [2026-12-06 Sun] 科研知识库位于 /root/rivermind-data/research-log，通过符号链接兼容 Recorder；使用独立本地 Git 仓库保留历史并保留原始备份。数据盘仅防系统重置，不防实例释放，后续需本地备份。 [[id:rl-turn-30fa7f8b-aaaa-59ab-8caf-7d28721161f0-1][evidence]]
 
