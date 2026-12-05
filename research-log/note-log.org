@@ -4,6 +4,16 @@
 * Daily progress
 
 ** 2026-12-06
+*** MLIR LSP 语义查询与诊断通过独立 HOME 恢复测试，Tree-sitter 解析 square.mlir  :result:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-14a18853-d840-50ba-b7c7-1f826cdd4723-1
+:ID: rl-turn-14a18853-d840-50ba-b7c7-1f826cdd4723-1
+:SOURCE: DeepSeek Harness / session-c4221fef-1ab1-435d-ac65-e14a0d333623/v1-closedloop-turn1
+:END:
+  Tree-sitter 负责 MLIR 的语法结构解析，并为语法高亮等功能提供支持；MLIR LSP 提供语义分析能力，例如 SSA Value 定义查询和非法 IR 诊断。在独立 HOME 恢复测试中，Tree-sitter 成功解析了 square.mlir；MLIR LSP 将 return %0 中的 %0 查询定位至 arith.mulf 的 SSA 定义位置。将 %0 替换为未声明的 %missing 后，MLIR LSP 返回诊断：use of undeclared SSA value name。上述能力已经经过实际测试，但 Triton Dialect 的完整语义支持仍未验证。
+
+: 以上能力已经经过实际测试，但 Triton Dialect 的完整语义支持仍未验证。
+
 *** 待验证归档 Recorder 源码可独立完成知识提取与笔记写入  :progress:
 :PROPERTIES:
 :CUSTOM_ID: rl-turn-110b391f-0908-58e6-9b57-9cd956ec06e1-3
@@ -101,7 +111,16 @@
 :PROPERTIES:
 :ID: 07f75984-4e1d-5275-befa-8d897c42840c
 :END:
+- [2026-12-06 Sun] 记录 AI 编译器开发环境的基础组件安装、工具链验证及后续 Triton/Enzyme-JAX 复现状态。 [[id:rl-turn-14a18853-d840-50ba-b7c7-1f826cdd4723-1][evidence]]
 - [2026-12-06 Sun] 记录 AI 编译器开发环境的基础组件安装、工具链验证及后续 Triton/Enzyme-JAX 复现状态。 [[id:rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-1][evidence]]
+
+** MLIR LSP 对 Triton Dialect 的语义支持验证
+:PROPERTIES:
+:ID: c115bae5-b3b7-5932-833f-a0bccc3e940a
+:END:
+- [2026-12-06 Sun] 验证 MLIR LSP 对 Triton Dialect 的 SSA Value 定义查询、非法 IR 诊断等完整语义支持；当前仅验证通用 MLIR 示例 square.mlir，Triton Dialect 尚未验证。 [[id:rl-turn-14a18853-d840-50ba-b7c7-1f826cdd4723-1][evidence]]
+
+Branched from [[id:07f75984-4e1d-5275-befa-8d897c42840c][original entry]]. Triton Dialect 完整语义支持尚未验证，是独立于通用 MLIR 工具链验证的后续分支。
 
 ** Triton与Enzyme-JAX自动微分复现
 :PROPERTIES:
