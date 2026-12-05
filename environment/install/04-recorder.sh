@@ -53,7 +53,34 @@ import sys
 assert sys.version_info[:2] == (3, 11), "Recorder venv requires Python 3.11"
 '
 
-"$VENV/bin/python" -m pip install -r "$LOCK"
+WHEEL_ASSETS="$ROOT/environment/assets/python"
+
+if [ -f "$WHEEL_ASSETS/recorder-wheels.tar.gz" ]; then
+
+    (
+        cd "$WHEEL_ASSETS"
+        sha256sum -c SHA256SUMS
+    )
+
+    WHEEL_TMP=$(mktemp -d)
+    trap 'rm -rf "$WHEEL_TMP"' EXIT
+
+    tar -xzf "$WHEEL_ASSETS/recorder-wheels.tar.gz" \
+        -C "$WHEEL_TMP"
+
+    "$VENV/bin/python" -m pip install \
+        --no-index \
+        --find-links "$WHEEL_TMP" \
+        --only-binary=:all: \
+        -r "$LOCK"
+
+else
+
+    echo "Wheel archive missing; using configured package index."
+
+    "$VENV/bin/python" -m pip install -r "$LOCK"
+
+fi
 "$VENV/bin/python" -m pip check
 
 # Restore CLI and Agent Skills
