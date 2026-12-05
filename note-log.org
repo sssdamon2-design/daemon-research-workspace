@@ -4,6 +4,16 @@
 * Daily progress
 
 ** 2026-12-06
+*** 科研知识库迁移至独立数据盘并用本地 Git 管理  :decision:
+:PROPERTIES:
+:CUSTOM_ID: rl-turn-30fa7f8b-aaaa-59ab-8caf-7d28721161f0-1
+:ID: rl-turn-30fa7f8b-aaaa-59ab-8caf-7d28721161f0-1
+:SOURCE: chatgpt/environment-study / research-notebook-migration-001
+:END:
+  已将科研知识库迁移至 /root/rivermind-data/research-log，并创建符号链接兼容 Recorder 默认访问路径；迁移前完成任务状态检查和文件一致性检查，保留原始备份。决定使用独立本地 Git 仓库管理科研笔记历史，避免研究成果仅依赖单次 AI 对话。数据盘可抵御本实例系统重置，但不能抵御实例释放，因此未来仍需本地备份。
+
+: 已经将科研知识库迁移至/root/rivermind-data/research-log，并使用符号链接兼容Recorder的默认访问路径。迁移前完成任务状态检查和文件一致性检查，同时保留原始备份。决定使用独立的本地Git仓库管理科研笔记历史，避免研究成果仅依赖单次AI对话。数据盘可以抵御本实例的系统重置，但不能抵御实例释放，因此未来还需要本地备份。
+
 *** Triton 与 Enzyme-JAX 自动微分复现尚未完成  :progress:
 :PROPERTIES:
 :CUSTOM_ID: rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-4
@@ -58,4 +68,10 @@
 :ID: f6d60539-9f0e-5f6e-9cf4-5c9645b25350
 :END:
 - [2026-12-06 Sun] 计划复现 Triton 和 Enzyme-JAX 自动微分项目，待完成源码构建及 GPU 性能实验。 [[id:rl-turn-17030a19-de67-50c7-9bfa-99ed3fd2770f-4][evidence]]
+
+** 科研知识库持久化与备份
+:PROPERTIES:
+:ID: 3c154bc7-b8ef-5ef4-93f4-2fe37600d8f2
+:END:
+- [2026-12-06 Sun] 科研知识库位于 /root/rivermind-data/research-log，通过符号链接兼容 Recorder；使用独立本地 Git 仓库保留历史并保留原始备份。数据盘仅防系统重置，不防实例释放，后续需本地备份。 [[id:rl-turn-30fa7f8b-aaaa-59ab-8caf-7d28721161f0-1][evidence]]
 
